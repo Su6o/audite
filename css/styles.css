@@ -1,0 +1,24 @@
+@font-face {
+  font-family: "sersclub"; 
+  src: url(/sersclub/Sersclub-Regular.ttf);
+}
+
+body {
+  font-family: "sersclub";
+}
+
+.center {
+text-align: center;
+display: grid;
+place-items: center;
+min-height: 100dvh;
+  color: rgb(240, 240, 240);
+}
+
+/* used ai here to find out how this works*/
+#vanta-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+
+}
