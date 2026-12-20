@@ -3,22 +3,61 @@
   src: url(/sersclub/Sersclub-Regular.ttf);
 }
 
-body {
+* {
   font-family: "sersclub";
 }
 
 .center {
 text-align: center;
-display: grid;
-place-items: center;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
 min-height: 100dvh;
-  color: rgb(240, 240, 240);
+color: rgb(219, 255, 233);
 }
 
+.center a {
+align-self: center;
+margin: -65px;
+margin-right: -400px;
+background-color: transparent;
+border: transparent;
+}
+
+.center h1 {
+  font-size: 70px;
+}
+
+.left-align {
+padding: 10px;
+}
 /* used ai here to find out how this works*/
 #vanta-bg {
     position: fixed;
     inset: 0;
     z-index: -1;
 
+}
+
+/* .blinder css from ai*/
+.blinder {
+  position: fixed;
+  inset: 0;
+  background-color: #afc5a9;
+  transform: scaleY(0); 
+  transform-origin: bottom center;
+  z-index: 999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blinder-gif {
+  min-height: 40dvh;
+  
+  /*ai added this*/
+  opacity: 0;
+  filter: blur(6px);
 }
