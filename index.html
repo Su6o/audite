@@ -21,7 +21,7 @@
         <![endif]-->
         <!-- blinder and gif setup from ai -->
         <div class="blinder">
-            <img src="music.gif" alt="" class="blinder-gif">
+            <img src="gifs/music.gif" alt="" class="blinder-gif">
         </div>
         <div id="vanta-bg"></div>
 
@@ -30,7 +30,7 @@
         <div>
             <div class="center">
                 <h1>you listen to music?</h1>
-                <a href="question.html" style="color: rgb(233, 224, 174);">enter in</a>
+                <a href="question.html" style="color: rgb(233, 224, 174); ">continue</a>
             </div>
         </div>
     </main>
@@ -61,6 +61,7 @@ VANTA.CLOUDS2({
 const barba = window.barba;
 
 barba.init({
+  timeout: 10000,
   transitions: [{
     name: 'blinder-gif-transition',
     leave(data) {
@@ -74,33 +75,40 @@ barba.init({
       ).add(() => {
         if (gif) {
           gif.src = '';
-          gif.src = 'music.gif';
+          gif.src = 'gifs/music.gif';
         }
       }).fromTo(
         '.blinder-gif',
         { opacity: 0, filter: 'blur(6px)' },
         { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' }
-      ).to({}, { duration: 0.6 });
+      );
 
       return tl;
     },
     enter(data) {
+      // hide the outgoing page so the reveal shows the NEW page
+      data.current.container.style.display = 'none';
+
       const tl = gsap.timeline();
 
-      tl.to('.blinder-gif', {
-        opacity: 0,
-        filter: 'blur(6px)',
-        duration: 0.16,
-        ease: 'power2.in'
-      }).fromTo(
+      tl.fromTo(
         '.blinder',
         { scaleY: 1, transformOrigin: 'top center' },
         { scaleY: 0, transformOrigin: 'top center', duration: 0.45, ease: 'power3.inOut' }
-      );
+      ).to('.blinder-gif', {
+        opacity: 0,
+        filter: 'blur(6px)',
+        duration: 0.2,
+        ease: 'power2.in'
+      }, 0);
 
       return tl;
     }
   }]
+});
+
+document.querySelectorAll('a[href]').forEach((a) => {
+  if (a.href.startsWith(location.origin)) barba.prefetch(a.href);
 });
 </script>
     </body>

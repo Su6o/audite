@@ -21,39 +21,31 @@
         <![endif]-->
         <!-- blinder and gif setup from ai -->
         <div class="blinder">
-            <img src="music.gif" alt="" class="blinder-gif">
+            <img src="gifs/music.gif" alt="" class="blinder-gif">
         </div>
         <div id="vanta-bg"></div>
 
 
     <main data-barba="container" data-barba-namespace="home">
-        <div>
-            <div class="left-align" style="color: rgb(92, 99, 88);">
-                <h1>song 1</h1>
-                <a href="index.html" style="color: rgb(233, 224, 174);">enter in</a>
-            </div>
+    <div class="right-align">
+      <a href="index.html" style="color: rgb(233, 224, 174);">go back?</a>
+    </div>
+      
+      
+      <div class="left-align" style="color: rgb(92, 99, 88);">
+        <h1>song 1</h1>
+      </div>
+
+        <div class="middle-align">
+          <img src="gifs/decide/check.gif" alt="check mark">
+          <img src="gifs/decide/ex.gif" alt="x mark">
         </div>
-    </main>
+
+  </main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.clouds2.min.js"></script>
 <script>
-  if (!document.querySelector('#vanta-bg canvas')) {
-  VANTA.CLOUDS2({
-    el: "#vanta-bg",
-    mouseControls: true,
-    touchControls: true,
-    gyroControls: false,
-    minHeight: 1200.00,
-    minWidth: 200.00,
-    scale: 1.00,
-    backgroundColor: 0xffffff,
-    skyColor: 0xf7f7f7,
-    cloudColor: 0x3e3e3e,
-    lightColor: 0x8dac8d,
-    speed: 0.30,
-    texturePath: "noise/noise.png"
-  });
-}
+
 VANTA.CLOUDS2({
   el: "#vanta-bg",
   mouseControls: true,
@@ -69,8 +61,6 @@ VANTA.CLOUDS2({
   speed: 0.30,
   texturePath: "noise/noise.png"
 })
-
-
 </script>
 
 
@@ -79,6 +69,7 @@ VANTA.CLOUDS2({
 const barba = window.barba;
 
 barba.init({
+  timeout: 10000,
   transitions: [{
     name: 'blinder-gif-transition',
     leave(data) {
@@ -92,33 +83,40 @@ barba.init({
       ).add(() => {
         if (gif) {
           gif.src = '';
-          gif.src = 'music.gif';
+          gif.src = 'gifs/music.gif';
         }
       }).fromTo(
         '.blinder-gif',
         { opacity: 0, filter: 'blur(6px)' },
         { opacity: 1, filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' }
-      ).to({}, { duration: 0.6 });
+      );
 
       return tl;
     },
     enter(data) {
+      // hide the outgoing page so the reveal shows the NEW page
+      data.current.container.style.display = 'none';
+
       const tl = gsap.timeline();
 
-      tl.to('.blinder-gif', {
-        opacity: 0,
-        filter: 'blur(6px)',
-        duration: 0.16,
-        ease: 'power2.in'
-      }).fromTo(
+      tl.fromTo(
         '.blinder',
         { scaleY: 1, transformOrigin: 'top center' },
         { scaleY: 0, transformOrigin: 'top center', duration: 0.45, ease: 'power3.inOut' }
-      );
+      ).to('.blinder-gif', {
+        opacity: 0,
+        filter: 'blur(6px)',
+        duration: 0.2,
+        ease: 'power2.in'
+      }, 0);
 
       return tl;
     }
   }]
+});
+
+document.querySelectorAll('a[href]').forEach((a) => {
+  if (a.href.startsWith(location.origin)) barba.prefetch(a.href);
 });
 </script>
     </body>

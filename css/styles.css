@@ -32,6 +32,24 @@ border: transparent;
 .left-align {
 padding: 10px;
 }
+
+.right-align {
+  text-align: right;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+
+}
+
+.middle-align {
+  text-align: right;
+  position: fixed;
+  bottom: 15px;
+  left: 45%;
+  display: flex;
+  gap: 25px;
+
+}
 /* used ai here to find out how this works*/
 #vanta-bg {
     position: fixed;
