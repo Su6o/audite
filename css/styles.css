@@ -44,10 +44,13 @@ padding: 10px;
 .middle-align {
   text-align: right;
   position: fixed;
-  bottom: 15px;
-  left: 45%;
+  bottom: 45px;
+  left: 50%;
   display: flex;
   gap: 25px;
+  
+  /* copied from player.gif's css so AI */ 
+  transform: translate(-50%, 50%);
 
 }
 /* used ai here to find out how this works*/
