@@ -86,7 +86,6 @@ barba.init({
       return tl;
     },
     enter(data) {
-      // hide the outgoing page so the reveal shows the NEW page
       data.current.container.style.display = 'none';
 
       const tl = gsap.timeline();
@@ -107,8 +106,34 @@ barba.init({
   }]
 });
 
+
 document.querySelectorAll('a[href]').forEach((a) => {
   if (a.href.startsWith(location.origin)) barba.prefetch(a.href);
+});
+
+
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.core.min.js"></script>
+<script>
+const bgSong = new Howl({
+  src: ['test.wav'],
+  loop: true,
+});
+
+/* ai code */
+barba.hooks.after((data) => {
+  if (data.next.namespace === 'home') {
+    bgSong.pause();   // ai also recommended bgSong.stop() to restart from 0 for next time
+  } else if (!bgSong.playing()) {
+    bgSong.play();
+  }
+});
+
+
+
+barba.hooks.after(() => {
+  playAfterBarba();
 });
 </script>
     </body>
